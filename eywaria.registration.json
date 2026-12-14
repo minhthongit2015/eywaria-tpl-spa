@@ -1,0 +1,28 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-spa",
+      "displayName": "SPA",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach",
+      "origins": ["http://localhost:4200", "http://127.0.0.1:4200"]
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-spa-web",
+      "name": "SPA",
+      "kind": "web-app",
+      "path": "packages/app",
+      "eywarian": "eywaria-tpl-spa",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}
